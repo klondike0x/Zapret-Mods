@@ -35,6 +35,7 @@ SETTINGS_ENUMS = {
 }
 SETTINGS_KEYS = set(SETTINGS_ENUMS)
 HUB_REQUIRED_FIELDS = ("name", "slug", "version")
+EXCLUDED_MOD_FOLDERS = {"shizapret-mod"}
 
 # Variables a strategy .bat may legitimately leave unresolved for winws2:
 # the service.bat preamble expands the first group before start, ICMD expands the second.
@@ -404,10 +405,15 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("--runtime is required: point it at a zapret2 runtime "
                          "(lua/zapret-antidpi.lua, lua/blobs.lua)")
 
-    folders = sorted(
-        p for p in root.iterdir()
-        if p.is_dir() and not p.name.startswith(".") and (p / "mod.json").is_file()
-    )
+    folders = []
+    for path in sorted(root.iterdir()):
+        if not path.is_dir() or path.name.startswith("."):
+            continue
+        if path.name.strip().lower() in EXCLUDED_MOD_FOLDERS:
+            report.error(path.name, "excluded Shizapret mod must not be present in the repository")
+            continue
+        if (path / "mod.json").is_file():
+            folders.append(path)
     if not folders:
         report.error(str(root), "no mod folders with mod.json found")
 

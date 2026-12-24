@@ -115,7 +115,7 @@ jobs:
           set -e
           for dir in */; do
             mod_name="${dir%/}"
-            if [[ ! -d "$mod_name" || "$mod_name" == .* || "$mod_name" == "node_modules" || "$mod_name" == "venv" || "$mod_name" == "scripts" || "$mod_name" == "runtime-ref" || "$mod_name" == "tmp-flowseal" || "$mod_name" == "zapret-zen-src" ]]; then
+            if [[ ! -d "$mod_name" || "$mod_name" == .* || "$mod_name" == "node_modules" || "$mod_name" == "venv" || "$mod_name" == "scripts" || "$mod_name" == "runtime-ref" || "$mod_name" == "tmp-flowseal" || "$mod_name" == "zapret-zen-src" || "${mod_name,,}" == "shizapret-mod" ]]; then
               continue
             fi
             if [[ -z "$(find "$mod_name" -type f -print -quit)" ]]; then
@@ -131,7 +131,7 @@ jobs:
               (cd "$mod_name" && zip -r "../${mod_name}_zen.zip" . -x "README.md" -x "zapret-hub-mod.json")
             fi
 
-            # Shizapret-Mod ships a README that is literally "." - gh release
+            # Some mod READMEs may be empty or contain only punctuation - gh release
             # --notes-file rejects empty content and `set -e` would abort the loop.
             notes_file=""
             if [[ -f "$mod_name/README.md" ]]; then

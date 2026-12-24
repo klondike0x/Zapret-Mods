@@ -123,7 +123,7 @@ start "zapret: %~n0" /min "%BIN%winws2.exe" --wf-tcp-out=... --wf-udp-out=... %Y
 | `--hostlist-domains=a,b` | `--hostlist-domains=a,b` | inline-список сохранён без изменений |
 | `--hostlist-exclude`, `--hostlist-exclude-domains` | одноимённые | |
 | `--ipset="%LISTS%x.txt"` | `--ipset="%LISTS%x.txt"` | |
-| `--ipset-ip=1.2.3.0/24,...` | `--ipset-ip=1.2.3.0/24,...` | inline-подсети сохранены (Roblox в Shizapret) |
+| `--ipset-ip=1.2.3.0/24,...` | `--ipset-ip=1.2.3.0/24,...` | inline-подсети сохранены (например, подсети Roblox) |
 | `--ipset-exclude`, `--ipset-exclude-user.txt` | одноимённые | |
 | `--new` | `--new` | разделитель профилей |
 | `--comment text` | — → `--name="text"` | `--comment` не нужен: у профиля есть `--name` |
@@ -134,7 +134,7 @@ start "zapret: %~n0" /min "%BIN%winws2.exe" --wf-tcp-out=... --wf-udp-out=... %Y
 * **Исключения из списков.** `--template=i` объявляет исключения IpSet, `--template=h` — исключения HostList.
   Профиль с IpSet получает `--import=i`, профиль по доменам — `--import=h`; профиль «всё, кроме исключений»
   (filter-all) получает **оба** `--import=i --import=h`. Именно так v1-профили с
-  `--hostlist-exclude + --ipset-exclude` одновременно (Shizapret filter-all, GameFilter по IpSet) сохраняют
+  `--hostlist-exclude + --ipset-exclude` одновременно (filter-all-профили, GameFilter по IpSet) сохраняют
   свои исключения.
 * **`--dpi-desync-any-protocol=1` → `--payload=all` + `payload=all` в строке функции** применяется только
   к блокировкам GameFilter/игровых портов, как в upstream: иначе `fake`-функция игнорирует незнакомый
@@ -324,7 +324,7 @@ tls_sferum
 * `settings.game_mode` ∈ `disabled|tcp|udp|tcpudp`;
 * `settings.youtube_ws_mode` ∈ `disabled|ws-fake|ws-disorder|ws-disorder2` — добавлен только модам,
   которые поставляют полноценный набор профилей (Domain/IP/GameFilter): `Dota-2`,
-  `Minecraft-Fix`, `Gaming-Fix`, `Fortnite`, `Shizapret-Mod`. У модов без стратегий
+  `Minecraft-Fix`, `Gaming-Fix`, `Fortnite`. У модов без стратегий
   (`Canva`, `Dungeons-And-Dragons`, `Linux-Fix`) и у `Streamings-Fix` (без профилей) настройка
   не добавляется — там WS-режим не на что влиять.
 * `zapret-hub-mod.json` — сторонний формат, семантика не тронута; проверяется только валидность JSON.
